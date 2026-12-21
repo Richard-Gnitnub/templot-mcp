@@ -2,6 +2,8 @@
 
 import hashlib
 import json
+import os
+import shlex
 import struct
 import subprocess
 import sys
@@ -10,6 +12,16 @@ import unittest
 from pathlib import Path
 
 SETUP = Path(__file__).resolve().parents[1] / "setup_templot.py"
+
+
+def offline_environment(home):
+    """Keep the child out of the user's home on Windows and Unix."""
+    env = {"HOME": str(home), "USERPROFILE": str(home), "PATH": str(home)}
+    if os.name == "nt":
+        env["SystemRoot"] = os.environ["SystemRoot"]
+    if sys.prefix != sys.base_prefix and "COVERAGE_PROCESS_START" in os.environ:
+        env["COVERAGE_PROCESS_START"] = os.environ["COVERAGE_PROCESS_START"]
+    return env
 
 
 def example_file():
@@ -31,8 +43,8 @@ class SetupTest(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
-        self.home = Path(directory.name)
-        self.exe = self.home / "My test bottle" / "templot_5.exe"
+        self.home = Path(directory.name).resolve()
+        self.exe = self.home / "René's test bottle" / "templot_5.exe"
         self.exe.parent.mkdir()
         self.exe.write_bytes(example_file())
         self.settings = self.home / ".config/templot-mcp/settings.json"
@@ -41,10 +53,10 @@ class SetupTest(unittest.TestCase):
         result = subprocess.run(
             [sys.executable, "-IB", SETUP, *args],
             cwd=self.home,
-            env={"HOME": str(self.home), "PATH": str(self.home)},
+            env=offline_environment(self.home),
             input=answers,
             capture_output=True,
-            text=True,
+            encoding="utf-8",
             timeout=10,
             check=False,
         )
@@ -56,7 +68,7 @@ class SetupTest(unittest.TestCase):
 
     def install(self, choice="1"):
         self.cli(answers=f"{self.exe}\ntrust\n{choice}\n")
-        settings = json.loads(self.settings.read_text())
+        settings = json.loads(self.settings.read_text(encoding="utf-8"))
         self.assertEqual(settings["exe"], str(self.exe))
         expected = hashlib.sha256(example_file()).hexdigest()
         self.assertEqual(settings["sha256"], expected)
@@ -82,7 +94,23 @@ class SetupTest(unittest.TestCase):
         self.install()
         status = self.cli("--check")
         self.assertIn("menu", status.casefold())
-        self.assertIn("codex mcp add templot", status)
+        command = next(
+            line for line in status.splitlines() if line.startswith("codex mcp add ")
+        )
+        server = str(SETUP.parent / "tools/templot_mcp.py")
+        if sys.platform == "win32":
+            python = sys.executable.replace("'", "''")
+            script = server.replace("'", "''")
+            self.assertEqual(
+                command, f"codex mcp add templot -- '{python}' -IB '{script}'"
+            )
+        else:
+            args = shlex.split(command)
+            self.assertEqual(args[:5], ["codex", "mcp", "add", "templot", "--"])
+            self.assertTrue(Path(args[5]).is_absolute())
+            if sys.platform == "darwin":
+                self.assertEqual(args[5], sys.executable)
+            self.assertEqual(args[6:], ["-IB", server])
         output = self.cli("--find", "zoom")
         self.assertRegex(output, r"View.*Zoom in")
         self.assertRegex(output, r"View.*Zoom out")
@@ -92,18 +120,36 @@ class SetupTest(unittest.TestCase):
         self.install(choice="")
 
     def test_installed_copy_discovered_in_wine_and_bottles(self):
-        for prefix in (
-            ".wine",
-            ".local/share/bottles/bottles/My bottle",
-            ".var/app/com.usebottles.bottles/data/bottles/bottles/My bottle",
-        ):
+        if sys.platform == "win32":
+            prefixes = [""]
+        elif sys.platform == "darwin":
+            prefixes = [
+                ".wine/drive_c",
+                "Library/Application Support/CrossOver/Bottles/My bottle/drive_c",
+            ]
+        else:
+            prefixes = [
+                ".wine/drive_c",
+                ".local/share/bottles/bottles/My bottle/drive_c",
+                ".var/app/com.usebottles.bottles/data/bottles/bottles/My bottle/drive_c",
+            ]
+        for prefix in prefixes:
             with self.subTest(prefix=prefix):
-                destination = self.home / prefix / "drive_c/TEMPLOT_DEV/templot_5.exe"
+                destination = self.home / prefix / "TEMPLOT_DEV/templot_5.exe"
                 destination.parent.mkdir(parents=True)
                 self.exe.rename(destination)
                 try:
-                    self.cli(answers="1\ntrust\n1\n")
-                    settings = json.loads(self.settings.read_text())
+                    # A Windows PC may also have C:\TEMPLOT_DEV. Read the
+                    # list first so only the test copy can be selected.
+                    listing = self.cli(success=False)
+                    (number,) = [
+                        line.split(".", 1)[0].strip()
+                        for line in listing.splitlines()
+                        if line.endswith(f". {destination}")
+                    ]
+                    self.assertTrue(number.isdecimal())
+                    self.cli(answers=f"{number}\ntrust\n1\n")
+                    settings = json.loads(self.settings.read_text(encoding="utf-8"))
                     self.assertEqual(settings["exe"], str(destination))
                 finally:
                     destination.rename(self.exe)
@@ -114,13 +160,17 @@ class SetupTest(unittest.TestCase):
         self.cli("--check", success=False)
         self.assertNotIn("Zoom up", self.cli("--find", "zoom", success=False))
         self.cli(answers=f"{self.exe}\n\n", success=False)
-        self.assertEqual(json.loads(self.settings.read_text()), original)
+        self.assertEqual(
+            json.loads(self.settings.read_text(encoding="utf-8")), original
+        )
 
     def test_invalid_runner_names_in_settings(self):
         settings = self.install()
         for name in ("other", "native/..", "flatpak/a/b", "flatpak//tmp"):
             with self.subTest(runner=name):
-                self.settings.write_text(json.dumps({**settings, "runner": name}))
+                self.settings.write_text(
+                    json.dumps({**settings, "runner": name}), encoding="utf-8"
+                )
                 self.cli("--check", success=False)
                 self.cli("--find", "zoom", success=False)
 

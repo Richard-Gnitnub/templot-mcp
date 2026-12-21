@@ -1,5 +1,6 @@
 """Check the desktop boundary without installing Wine or running Templot."""
 
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -24,6 +25,7 @@ class DesktopTest(unittest.TestCase):
         ):
             return mcp._sandbox(runner)
 
+    @unittest.skipUnless(sys.platform == "linux", "Linux bubblewrap only")
     def test_wine_and_bottles_mounts(self):
         for runner in ("system", "native/soda"):
             with self.subTest(runner=runner):
@@ -58,6 +60,7 @@ class DesktopTest(unittest.TestCase):
                     self.assertIn("/tmp:/runner/bin:/usr/bin", command)
                 self.assertEqual(mounts, expected)
 
+    @unittest.skipUnless(sys.platform == "linux", "Linux bubblewrap only")
     def test_desktop_requires_all_components(self):
         for runner in ("system", "native/soda"):
             for name in ("bwrap", "Xvfb", "wine64", "winegcc", "winebuild", "gcc"):
@@ -70,9 +73,10 @@ class DesktopTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.command(disabled)
 
+    @unittest.skipUnless(sys.platform == "linux", "Linux bubblewrap only")
     def test_symlink_to_bottle_is_not_a_runner(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             bin_dir = root / "runners/soda/bin"
             bin_dir.mkdir(parents=True)
             for tool in ("wine64", "winegcc", "winebuild", "wineserver"):
@@ -100,16 +104,17 @@ class DesktopTest(unittest.TestCase):
 
     def test_cleanup_on_timeout(self):
         desktop = mcp.Desktop()
-        with (
-            patch("subprocess.Popen") as child,
-            patch("select.select", return_value=([], [], [])),
-        ):
+        with subprocess.Popen(
+            [sys.executable, "-IB", "-c", "import time; time.sleep(15)"],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+        ) as child:
             desktop.process = child
             with self.assertRaisesRegex(ValueError, "timed out"):
-                desktop._reply(0)
-            child.stdin.close.assert_called_once()
-            child.wait.assert_called_once()
-            child.stdout.close.assert_called_once()
+                desktop._reply(0.1)
+            self.assertIsNotNone(child.poll())
+            self.assertTrue(child.stdin.closed)
+            self.assertTrue(child.stdout.closed)
             self.assertIsNone(desktop.process)
 
 

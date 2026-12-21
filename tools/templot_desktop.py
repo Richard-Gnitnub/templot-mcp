@@ -1,4 +1,4 @@
-"""Run only inside bubblewrap. Adapted for system Wine on 2026-12-21."""
+"""Run inside bubblewrap or a private container. Adapted on 2026-12-21."""
 
 import base64
 import hashlib
@@ -33,15 +33,29 @@ def _run(*args, timeout=8):
         return output.read()
 
 
-def _start(digest):
+def _program(digest, size=None):
+    # The Docker client sends exactly one file before the first JSON request.
+    if size is None:
+        data = Path("/templot_5.exe").read_bytes()
+    else:
+        count = int(size)
+        if not 0 < count <= 64 * 1024 * 1024:
+            raise ValueError("Invalid Templot program size.")
+        data = sys.stdin.buffer.read(count)
+        if len(data) != count:
+            raise ValueError("Incomplete Templot program.")
+    if hashlib.sha256(data).hexdigest() != digest:
+        raise ValueError("The Templot copy changed before launch.")
+    return data
+
+
+def _start(digest, size=None):
     # This worker's filesystem and display exist only in the sandbox.
     if Path(__file__) != Path("/desktop.py") or os.environ["DISPLAY"] != ":77":
         raise RuntimeError("The private Templot desktop is required.")
     from Xlib.display import Display
 
-    data = Path("/templot_5.exe").read_bytes()
-    if hashlib.sha256(data).hexdigest() != digest:
-        raise ValueError("The Templot copy changed before launch.")
+    data = _program(digest, size)
     Path(".X11-unix").mkdir(mode=0o1777)
     stdio = {name: subprocess.DEVNULL for name in ("stdin", "stdout", "stderr")}
     display = subprocess.Popen(
@@ -174,7 +188,7 @@ def _action(display, name, args):
 
 def main():
     """Process one request at a time for this disposable desktop."""
-    display, app = _start(sys.argv[1])
+    display, app = _start(*sys.argv[1:])
     deadline = time.monotonic() + 20
     while app.poll() is None and time.monotonic() < deadline:
         items = _inspect()

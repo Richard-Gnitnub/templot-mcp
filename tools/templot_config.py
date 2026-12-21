@@ -3,6 +3,8 @@
 import hashlib
 import json
 import os
+import re
+import sys
 import tempfile
 from pathlib import Path
 
@@ -15,14 +17,27 @@ BOTTLES = {
 }
 
 
+def _drives():
+    home = Path.home()
+    if sys.platform == "win32":
+        yield home
+        yield Path("C:/")
+        return
+    yield home / ".wine/drive_c"
+    if sys.platform == "darwin":
+        bottles = home / "Library/Application Support/CrossOver/Bottles"
+        yield from sorted(bottles.glob("*/drive_c"))
+    if sys.platform == "linux":
+        yield home / "Templot/Templot/drive_c"
+        for root in BOTTLES.values():
+            yield from sorted((root / "bottles").glob("*/drive_c"))
+
+
 def installations():
     """Look only in common installation folders, without scanning home."""
-    prefixes = [Path.home() / ".wine", Path.home() / "Templot/Templot"]
-    for root in BOTTLES.values():
-        prefixes.extend(sorted((root / "bottles").glob("*")))
-    for prefix in prefixes:
+    for drive in _drives():
         for folder in ("TEMPLOT_DEV", "TEMPLOT5", "TEMPLOT"):
-            path = prefix / "drive_c" / folder / "templot_5.exe"
+            path = drive / folder / "templot_5.exe"
             if path.is_file() and not path.is_symlink():
                 yield path
 
@@ -70,7 +85,7 @@ def save(path, digest, runner):
 def installation():
     """Recheck the complete executable before use. Return these exact bytes."""
     if not SETTINGS.is_file():
-        raise ValueError("No settings yet. Run python3 -IB setup_templot.py first.")
+        raise ValueError("No settings yet. Run setup_templot.py first.")
     try:
         settings = json.loads(SETTINGS.read_text())
         exe, digest, runner = (settings[key] for key in ("exe", "sha256", "runner"))
@@ -78,8 +93,15 @@ def installation():
             raise ValueError
     except (KeyError, TypeError, ValueError, RecursionError) as error:
         raise ValueError("Cannot read settings. Run setup again.") from error
-    if runner not in ("menu", "system") and runner not in dict(runners()):
-        raise ValueError("Bottles runner unavailable. Run setup again to choose one.")
+    if (
+        runner != "menu"
+        and not re.fullmatch(r"docker:sha256:[a-f0-9]{64}", runner)
+        and (
+            sys.platform != "linux"
+            or (runner != "system" and runner not in dict(runners()))
+        )
+    ):
+        raise ValueError("Selected desktop unavailable. Run setup again to choose one.")
     data, actual = read_exe(Path(exe))
     if actual != digest:
         raise ValueError(
