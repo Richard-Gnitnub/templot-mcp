@@ -4,7 +4,7 @@ Complete [the first search](../README.md#get-started) before connecting an assis
 
 ## Connection settings
 
-Open a terminal in the folder where you [created `.venv`](../README.md#get-started). Run the command for your computer to print the two paths you need.
+Open a terminal in the folder where you [ran setup](../README.md#get-started). Setup creates `.venv` automatically. Run the command for your computer to print the two paths you need.
 
 **Windows PowerShell**
 
@@ -46,7 +46,7 @@ Restart the assistant. Ask it to check Templot's status. In menu mode, `menu_ava
 
 For Codex, see [OpenAI's MCP instructions](https://developers.openai.com/codex/mcp/). If the first desktop call times out, set `tool_timeout_sec = 100` under the existing `[mcp_servers.templot]` heading in `~/.codex/config.toml`. On Windows the file is in `%USERPROFILE%\.codex\config.toml`.
 
-If you move the helper, leave `.venv` behind. [Create a fresh one](../README.md#get-started) in the new folder, remove the old assistant entry and [reconnect](../README.md#ask-an-ai-assistant).
+If you move the helper, leave `.venv` behind. [Run setup](../README.md#get-started) in the new folder, remove the old assistant entry and [reconnect](../README.md#ask-an-ai-assistant).
 
 ## Tested setups
 
@@ -111,7 +111,7 @@ After desktop setup, the following extra test requires the specific 5.57.a file 
 
 The README badge measures the percentage of executable Python lines reached by both offline test suites on Linux. It includes `setup_templot.py` and all Python files in `tools`, including the desktop worker. It excludes C, the test files and live sessions. The percentage does not measure how many Templot features work.
 
-To reproduce the result on Linux, open a terminal in a fresh copy of the project. Create a separate Python 3.12 environment there for coverage.
+To reproduce the result on Linux, open a terminal in a fresh copy of the project. Create a Python 3.12 environment there with pip for the test tools. Normal setup skips pip.
 
 ```sh
 python3.12 -m venv .venv

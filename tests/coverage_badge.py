@@ -36,6 +36,7 @@ def measure(directory):
     data = combined.get_data()
     for context, entry in (
         ("unit", "setup_templot.py"),
+        ("unit", "tools/templot_setup.py"),
         ("protocol", "tools/templot_mcp.py"),
     ):
         data.set_query_context(context)
@@ -71,10 +72,11 @@ def main():
         sys.platform != "linux"
         or sys.version_info[:2] != (3, 12)
         or sys.prefix == sys.base_prefix
+        or Path(sys.prefix).resolve() != ROOT / ".venv"
         or coverage.__version__ != "7.13.4"
     ):
         raise SystemExit(
-            "Use a Linux Python 3.12 virtual environment with coverage==7.13.4"
+            "Use the project's Linux Python 3.12 .venv with coverage==7.13.4"
         )
     with tempfile.TemporaryDirectory() as directory:
         expected = badge(measure(Path(directory)))

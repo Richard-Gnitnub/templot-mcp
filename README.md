@@ -54,11 +54,9 @@ The assistant can read dialogue boxes, click buttons, use navigation keys and ta
 
 ## Get started
 
-**You or your AI assistant must create a virtual environment (`.venv`) first.** It keeps Python packages separate. Setup doesn’t create it automatically.
-
 [Download the ZIP file](https://github.com/Richard-Gnitnub/templot-mcp/archive/refs/heads/main.zip). You need Python 3.10 or newer and your own 64-bit `templot_5.exe` from [Templot](https://templot.com/). Menu search is free and needs no AI account or Docker.
 
-The commands below use `.venv` directly. No activation needed.
+**Setup creates and reuses its own Python environment (`.venv`) automatically.** This keeps Python packages separate. You and your assistant can use the same commands.
 
 [Windows](#windows) · [Mac](#mac) · [Linux](#linux)
 
@@ -66,23 +64,17 @@ The commands below use `.venv` directly. No activation needed.
 
 Install [Python for Windows](https://www.python.org/downloads/windows/) if needed. Right-click the ZIP file and choose **Extract All**. Open the folder containing `setup_templot.py`. In the File Explorer address bar, type `powershell` and press **Enter**.
 
-1. **Create `.venv` once per folder.** Paste this line and press **Enter**.
+1. Paste this line and press **Enter**.
 
    ```powershell
-   py -m venv .venv
+   py -IB setup_templot.py
    ```
 
-2. Run setup using `.venv`.
+2. Choose your Templot file by number or paste its full path, often `C:\TEMPLOT_DEV\templot_5.exe`. [Check the file before you continue](#checking-your-copy-of-templot).
+3. Choose **1** for menu search. Try this in the same window.
 
    ```powershell
-   .\.venv\Scripts\python.exe -IB setup_templot.py
-   ```
-
-3. Select your Templot file by number. If it is missing, paste its full path. A common location is `C:\TEMPLOT_DEV\templot_5.exe`. [Check the file before you continue](#checking-your-copy-of-templot).
-4. Choose **1** for menu search. In the same PowerShell window, try this.
-
-   ```powershell
-   .\.venv\Scripts\python.exe -IB setup_templot.py --find "prototype chair spacing"
+   py -IB setup_templot.py --find "prototype chair spacing"
    ```
 
 [See the answer](#your-first-result) · [Connect an assistant](#ask-an-ai-assistant)
@@ -91,23 +83,17 @@ Install [Python for Windows](https://www.python.org/downloads/windows/) if neede
 
 Install [Python for macOS](https://www.python.org/downloads/macos/) if needed. Double-click the ZIP file in Finder. Open **Terminal**. Type `cd` followed by a space, drag the folder containing `setup_templot.py` into the window, then press **Return**.
 
-1. **Create `.venv` once per folder.** Paste this line and press **Return**.
+1. Paste this line and press **Return**.
 
    ```sh
-   python3 -m venv .venv
+   python3 -IB setup_templot.py
    ```
 
-2. Run setup using `.venv`.
+2. Choose your Templot file by number. Setup checks CrossOver and Wine folders. You can also drag `templot_5.exe` into Terminal and press **Return**. [Check the file before you continue](#checking-your-copy-of-templot).
+3. Choose **1** for menu search. Try this in the same window.
 
    ```sh
-   .venv/bin/python -IB setup_templot.py
-   ```
-
-3. Choose your Templot file by number. Setup checks common CrossOver and Wine folders. You can also drag `templot_5.exe` from Finder into Terminal and press **Return**. [Check the file before you continue](#checking-your-copy-of-templot).
-4. Choose **1** for menu search. Try this in the same window.
-
-   ```sh
-   .venv/bin/python -IB setup_templot.py --find "prototype chair spacing"
+   python3 -IB setup_templot.py --find "prototype chair spacing"
    ```
 
 [See the answer](#your-first-result) · [Connect an assistant](#ask-an-ai-assistant)
@@ -116,23 +102,17 @@ Install [Python for macOS](https://www.python.org/downloads/macos/) if needed. D
 
 Extract the ZIP file. In the folder containing `setup_templot.py`, right-click an empty space and choose **Open in Terminal**.
 
-1. **Create `.venv` once per folder.** Paste with **Ctrl+Shift+V** and press **Enter**.
+1. Paste this line with **Ctrl+Shift+V** and press **Enter**.
 
    ```sh
-   python3 -m venv .venv
+   python3 -IB setup_templot.py
    ```
 
-2. Run setup using `.venv`.
+2. Choose your Templot file by number or drag it into the terminal. In Bottles, look in `TEMPLOT_DEV` on your bottle’s C drive. With Wine, look in `~/.wine/drive_c/TEMPLOT_DEV`. [Check the file before you continue](#checking-your-copy-of-templot).
+3. Choose **1** for menu search, then try this.
 
    ```sh
-   .venv/bin/python -IB setup_templot.py
-   ```
-
-3. Choose your Templot file by number or drag it into the terminal. In Bottles, browse the C drive of your Templot bottle and look inside `TEMPLOT_DEV`. With Wine, look in `~/.wine/drive_c/TEMPLOT_DEV`. [Check the file before you continue](#checking-your-copy-of-templot).
-4. Choose **1** for menu search, then try this.
-
-   ```sh
-   .venv/bin/python -IB setup_templot.py --find "prototype chair spacing"
+   python3 -IB setup_templot.py --find "prototype chair spacing"
    ```
 
 ### Checking your copy of Templot
@@ -153,25 +133,30 @@ Start with **real** on the trackpad and follow the menus from left to right. Try
 
 You need an assistant that can start a program on your computer. A chat website alone cannot do this. Here's how to connect [Codex](https://developers.openai.com/codex/cli/).
 
-1. Install Codex if needed. If you connected it before creating `.venv`, run `codex mcp remove templot` first.
-2. Find the line starting with `codex mcp add templot` in the setup results. To show it again, run this in the helper folder.
-
-   **Windows PowerShell**
-
-   ```powershell
-   .\.venv\Scripts\python.exe -IB setup_templot.py --check
-   ```
-
-   **Mac and Linux**
-
-   ```sh
-   .venv/bin/python -IB setup_templot.py --check
-   ```
-
-3. Copy the **whole `codex mcp add templot` line**, paste it into the terminal and press **Enter**. Codex will use `.venv` each time.
-4. Type `codex`, press **Enter** and sign in if prompted. Try asking this question.
+1. Install Codex if needed.
+2. In the setup results, copy the **whole line starting with `codex mcp add templot`**. Paste it into the terminal and press **Enter**. Codex will use the same environment.
+3. Type `codex`, press **Enter** and sign in if prompted. Try asking this question.
 
    > Use the Templot menu search to find “prototype chair spacing”. Which menus should I open, in order?
+
+<details>
+<summary>Show the connection command again or update an older connection</summary>
+
+If your old connection used a different Python, run `codex mcp remove templot` first. In the helper folder, run the command for your computer, then repeat step 2.
+
+**Windows**
+
+```powershell
+py -IB setup_templot.py --check
+```
+
+**Mac and Linux**
+
+```sh
+python3 -IB setup_templot.py --check
+```
+
+</details>
 
 [Connect another assistant](docs/connection.md#connection-settings) · [Troubleshooting](#if-you-get-stuck)
 
@@ -184,19 +169,19 @@ The assistant can open a temporary copy of Templot on a hidden desktop. Use this
 This option uses Docker Desktop to run a separate copy of Templot with Wine. **Desktop support on Windows and Mac is experimental.** The first setup downloads Linux and Wine packages and may take several minutes. On Apple silicon the desktop needs Intel emulation. If it fails, choose menu search instead.
 
 1. Install and start Docker Desktop for [Windows](https://docs.docker.com/desktop/setup/install/windows-install/) or [Mac](https://docs.docker.com/desktop/setup/install/mac-install/). On Windows use Linux containers.
-2. Run setup again using your existing `.venv` ([Windows](#windows) or [Mac](#mac), step 2). Select your Templot file and choose **2** for Docker.
+2. Run setup again for [Windows](#windows) or [Mac](#mac). Select your Templot file and choose **2** for Docker.
 3. Run the test in the same terminal.
 
    **Windows PowerShell**
 
    ```powershell
-   .\.venv\Scripts\python.exe -IB setup_templot.py --test
+   py -IB setup_templot.py --test
    ```
 
    **Mac Terminal**
 
    ```sh
-   .venv/bin/python -IB setup_templot.py --test
+   python3 -IB setup_templot.py --test
    ```
 
 ### Linux with Bottles or Wine
@@ -210,10 +195,10 @@ sudo apt install bubblewrap xvfb build-essential python3-pil python3-xlib
 
 For system Wine, also run `sudo apt install wine wine64 wine64-tools`. If you use Bottles, skip that command.
 
-Run `.venv/bin/python -IB setup_templot.py` again as your normal user. Choose your Bottles runner (the version of Wine used by Bottles) or **2** for system Wine. Then test it.
+Run `python3 -IB setup_templot.py` again as your normal user. Choose your Bottles runner (the version of Wine used by Bottles) or **2** for system Wine. Then test it.
 
 ```sh
-.venv/bin/python -IB setup_templot.py --test
+python3 -IB setup_templot.py --test
 ```
 
 ### What to expect
@@ -227,7 +212,8 @@ Wait up to 90 seconds. Look for **Templot opened successfully** and **Temporary 
 | What you see | What to try |
 | --- | --- |
 | Python or `py` not found | Install Python using the link for your computer. Close and reopen the terminal. On Windows you can also try `python` instead of `py`. |
-| `venv` or `ensurepip` missing on Ubuntu or Linux Mint | Run `sudo apt install python3-venv`, then repeat [Linux step 1](#linux). |
+| `venv` missing on Ubuntu or Linux Mint | Run `sudo apt install python3-venv`, then repeat [Linux step 1](#linux). |
+| Cannot use `.venv` or Python moved after an update | Extract the ZIP into a new folder you can write to and run setup there. |
 | `can't open file` | Open a terminal in the extracted folder containing `setup_templot.py`. |
 | Templot has changed | If you expected an update, verify its source and run setup again. Otherwise stop and investigate. |
 | Docker, Wine or permission error | Run setup again and choose **1** for menu search. Keep your computer's protections enabled. |

@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tests"))
 
-from test_setup import SETUP, example_file, offline_environment
+from test_setup import PYTHON, SETUP, example_file, offline_environment
 
 from tools import templot_menus
 
@@ -219,7 +219,7 @@ def _menu_only(home):
         timeout=10,
         check=True,
     )
-    with _session(home) as call:
+    with _session(home, [ROOT / ".venv" / PYTHON, "-IB", ROOT / SERVER]) as call:
         status = call("status")
         assert status["configured"] and status["menu_available"], status
         assert status["sha256"] == hashlib.sha256(data).hexdigest()
