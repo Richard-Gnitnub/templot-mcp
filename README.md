@@ -28,7 +28,9 @@ In our test, the **B-7 fell short by 9 mm**. The **B-8 met the minimum**. These 
 
 ### 3. Model a crossover
 
-![Two right-hand REA B-8 turnouts form an EM crossover. The track centre lines are 44.67 mm apart, representing 11 ft 2 in at full size.](docs/crossover-example.svg)
+![Templot 5.57.a trackpad screenshot showing two right-hand REA B-8 turnouts forming an EM crossover on 44.67 mm track centres, representing 11 ft 2 in at full size.](docs/crossover-example.png)
+
+[See the full Templot screen](docs/em-trackpad.png) with the EM gauge, turnout size and smallest radius in the top left.
 
 > In a temporary copy of Templot, make an EM crossover with a six-foot way. Use right-hand REA B-8 turnouts with straight main roads. Show me both turnouts on the trackpad and explain each step. Then close the temporary copy.
 
