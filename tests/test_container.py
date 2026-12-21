@@ -16,6 +16,7 @@ import templot_docker as docker
 import templot_mcp as mcp
 
 IMAGE = "sha256:" + "a" * 64
+SESSION = "b" * 32
 PROGRAM = bytes(range(256)) * 1024
 DIGEST = hashlib.sha256(PROGRAM).hexdigest()
 
@@ -46,9 +47,13 @@ class ContainerTest(unittest.TestCase):
                 os.environ, DOCKER_HOST="tcp://example.invalid", DOCKER_CONTEXT="remote"
             ),
         ):
-            command = docker.command("docker:" + IMAGE, DIGEST, len(PROGRAM))
+            command = docker.command("docker:" + IMAGE, DIGEST, len(PROGRAM), SESSION)
             for option in (
                 "--network=none",
+                "--log-driver=none",
+                "--env=HTTP_PROXY=",
+                "--env=https_proxy=",
+                "--label=templot.session=" + SESSION,
                 "--read-only",
                 "--cap-drop=ALL",
                 "--user=10001",
@@ -63,7 +68,9 @@ class ContainerTest(unittest.TestCase):
             self.assertNotIn("DOCKER_HOST", docker.environment())
             self.assertNotIn("DOCKER_CONTEXT", docker.environment())
             with self.assertRaisesRegex(ValueError, "changed"):
-                docker.command("docker:sha256:" + "b" * 64, DIGEST, len(PROGRAM))
+                docker.command(
+                    "docker:sha256:" + "b" * 64, DIGEST, len(PROGRAM), SESSION
+                )
 
     def test_binary_pipe_then_json(self):
         # This real subprocess also exercises Windows binary pipes and line endings.
@@ -81,6 +88,7 @@ for line in sys.stdin.buffer:
                 "installation",
                 return_value=(PROGRAM, DIGEST, "docker:" + IMAGE),
             ),
+            patch.object(docker, "containers", return_value=[]),
             patch.object(
                 docker,
                 "command",
@@ -98,6 +106,26 @@ for line in sys.stdin.buffer:
             finally:
                 desktop.stop()
             self.assertIsNone(desktop.process)
+
+    def test_cleanup_only_removes_one_matching_container(self):
+        cid = "e" * 64
+        with (
+            patch.object(docker, "_client", return_value=["docker"]),
+            patch.object(docker, "containers", side_effect=[[cid], []]),
+            patch("subprocess.run") as remove,
+        ):
+            docker.cleanup(SESSION)
+            self.assertEqual(
+                remove.call_args.args[0], ["docker", "container", "rm", "--force", cid]
+            )
+        for unexpected in ([cid, "a" * 64], ["invalid"]):
+            with (
+                patch.object(docker, "containers", return_value=unexpected),
+                patch("subprocess.run") as remove,
+                self.assertRaisesRegex(ValueError, "shutdown"),
+            ):
+                docker.cleanup(SESSION)
+            remove.assert_not_called()
 
     def test_worker_checks_all_bytes_before_launch(self):
         for data in (PROGRAM, PROGRAM[:-1], b"!" + PROGRAM[1:]):

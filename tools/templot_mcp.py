@@ -6,6 +6,7 @@ Adapted for standalone use on 2026-12-21. See NOTICE.md.
 
 import json
 import os
+import secrets
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -108,9 +109,9 @@ def _sandbox(runner):
     return command
 
 
-def _launch(runner, data, digest):
+def _launch(runner, data, digest, session):
     if runner.startswith("docker:"):
-        return templot_docker.command(runner, digest, len(data))
+        return templot_docker.command(runner, digest, len(data), session)
     return _sandbox(runner)
 
 
@@ -132,6 +133,7 @@ class Desktop:
     """Own the single private Wine session for this stdio connection."""
 
     process = None
+    session = None
 
     def stop(self):
         """Close only the child sandbox. All scratch files live in tmpfs."""
@@ -145,6 +147,9 @@ class Desktop:
                 child.kill()
                 child.wait()
             child.stdout.close()
+        if self.session:
+            templot_docker.cleanup(self.session)
+            self.session = None
         return {"running": False}
 
     def _reply(self, timeout, payload=None):
@@ -226,7 +231,7 @@ class Desktop:
                     status["menu_available"] = True
                 except ValueError as error:
                     status["menu_error"] = str(error)
-                _launch(runner, data, digest)
+                _launch(runner, data, digest, secrets.token_hex(16))
                 status["available"] = True
             except (OSError, ValueError) as error:
                 status["reason"] = _message(error)
@@ -239,8 +244,9 @@ class Desktop:
                 raise ValueError("Already running. Inspect or stop it first.")
             self.stop()
             data, digest, runner = config.installation()
-            command = _launch(runner, data, digest)
             container = runner.startswith("docker:")
+            session = secrets.token_hex(16) if container else None
+            command = _launch(runner, data, digest, session)
             if container:
                 self.process = subprocess.Popen(
                     command,
@@ -248,6 +254,7 @@ class Desktop:
                     stdout=subprocess.PIPE,
                     env=templot_docker.environment(),
                 )
+                self.session = session
             else:
                 self.process = self._start_linux(command, data, digest)
             try:

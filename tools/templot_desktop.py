@@ -56,6 +56,11 @@ def _start(digest, size=None):
     from Xlib.display import Display
 
     data = _program(digest, size)
+    # Docker mounts /tmp as root. Wine requires a home owned by its own user.
+    if size is not None:
+        home = Path("/tmp/templot-home")
+        home.mkdir(mode=0o700)
+        os.environ.update(HOME=str(home), XDG_RUNTIME_DIR=str(home))
     Path(".X11-unix").mkdir(mode=0o1777)
     stdio = {name: subprocess.DEVNULL for name in ("stdin", "stdout", "stderr")}
     display = subprocess.Popen(
@@ -93,7 +98,7 @@ def _start(digest, size=None):
         raise RuntimeError("Xvfb did not start.")
     screen = Display(":77")
     _run("wine64", "wineboot.exe", "-i", timeout=45)
-    app = Path("/tmp/.wine/drive_c/TEMPLOT_DEV")
+    app = Path.home() / ".wine/drive_c/TEMPLOT_DEV"
     app.mkdir(exist_ok=True)
     (app / "templot_5.exe").write_bytes(data)
     for folder in (

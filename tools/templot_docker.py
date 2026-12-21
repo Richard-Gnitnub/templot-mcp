@@ -83,7 +83,60 @@ def build():
     return "docker:" + _image_id()
 
 
-def command(runner, digest, size):
+def _proxy_options():
+    # Docker can inject these from the user's config even in a networkless run.
+    for name in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "FTP_PROXY", "NO_PROXY"):
+        for key in (name, name.lower()):
+            yield f"--env={key}="
+
+
+def containers(session):
+    """Return only full container IDs bearing this launch's random label."""
+    if not re.fullmatch("[a-f0-9]{32}", session):
+        raise ValueError("Invalid desktop session.")
+    result = subprocess.run(
+        [
+            *_client(),
+            "container",
+            "ls",
+            "--all",
+            "--no-trunc",
+            "--quiet",
+            "--filter",
+            "label=templot.session=" + session,
+        ],
+        env=environment(),
+        capture_output=True,
+        timeout=8,
+        check=True,
+    )
+    return result.stdout.decode("ascii").splitlines()
+
+
+def cleanup(session):
+    """A terminated docker CLI may leave its worker running. Check the daemon."""
+    message = "Could not confirm desktop shutdown. Check Containers in Docker Desktop."
+    try:
+        found = containers(session)
+        if not found:
+            return
+        if len(found) != 1 or not re.fullmatch("[a-f0-9]{64}", found[0]):
+            raise ValueError(message)
+        # --rm can also finish between listing and removal. Recheck the label.
+        subprocess.run(
+            [*_client(), "container", "rm", "--force", found[0]],
+            env=environment(),
+            capture_output=True,
+            timeout=8,
+            check=False,
+        )
+        if containers(session):
+            raise ValueError(message)
+    except (OSError, subprocess.SubprocessError) as error:
+        raise ValueError(message) from error
+
+
+def command(runner, digest, size, session):
     """Never share the host desktop, files, environment or network with Wine."""
     image = _image_id()
     if runner != "docker:" + image:
@@ -92,6 +145,9 @@ def command(runner, digest, size):
         *_client(),
         "run",
         "--interactive",
+        "--label=templot.session=" + session,
+        "--log-driver=none",
+        *_proxy_options(),
         "--rm",
         "--init",
         "--pull=never",

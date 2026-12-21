@@ -23,6 +23,8 @@ def validate(path):
         try:
             assert desktop.call("status", {})["available"]
             windows = desktop.call("start", {})["items"]
+            session = desktop.session
+            assert len(templot_docker.containers(session)) == 1
             (welcome,) = [w for w in windows if w["label"] == "Welcome test window"]
             controls = desktop.call("inspect", {"window": welcome["hwnd"]})["items"]
             (button,) = [c for c in controls if c["label"] == "Test button"]
@@ -41,6 +43,7 @@ def validate(path):
         finally:
             desktop.stop()
         assert not desktop.call("status", {})["running"]
+        assert not templot_docker.containers(session)
     assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
     print("Docker desktop window, click, screenshot, key and shutdown passed")
 
