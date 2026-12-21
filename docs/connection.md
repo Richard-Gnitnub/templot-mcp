@@ -4,25 +4,25 @@ Complete [the first search](../README.md#get-started) before connecting an assis
 
 ## Connection settings
 
-Open a terminal in the extracted folder. Run the command for your computer. It prints the two paths you need, even if you moved the folder.
+Open a terminal in the folder where you [created `.venv`](../README.md#get-started). Run the command for your computer to print the two paths you need.
 
 **Windows PowerShell**
 
 ```powershell
-py -IB -c "import sys, pathlib; print(sys.executable); print(pathlib.Path('tools/templot_mcp.py').resolve())"
+.\.venv\Scripts\python.exe -IB -c "import sys, pathlib; print(sys.executable); print(pathlib.Path('tools/templot_mcp.py').resolve())"
 ```
 
 **Mac and Linux**
 
 ```sh
-python3 -IB -c "import sys, pathlib; print(sys.executable); print(pathlib.Path('tools/templot_mcp.py').resolve())"
+.venv/bin/python -IB -c "import sys, pathlib; print(sys.executable); print(pathlib.Path('tools/templot_mcp.py').resolve())"
 ```
 
 | Setting | What to enter |
 | --- | --- |
 | Name | `templot` |
 | Type or transport | `stdio` |
-| Command | The first line printed above, the full path to Python |
+| Command | The first line printed above, the full path to Python inside `.venv` |
 | First argument | `-IB` |
 | Second argument | The second line printed above, including `templot_mcp.py` |
 | Tool timeout, if available | 100 seconds |
@@ -35,7 +35,7 @@ If your assistant asks for JSON, replace **both** example paths with those print
 {
   "mcpServers": {
     "templot": {
-      "command": "/usr/bin/python3",
+      "command": "/home/yourname/Documents/templot-mcp-main/.venv/bin/python",
       "args": ["-IB", "/home/yourname/Documents/templot-mcp-main/tools/templot_mcp.py"]
     }
   }
@@ -44,7 +44,9 @@ If your assistant asks for JSON, replace **both** example paths with those print
 
 Restart the assistant. Ask it to check Templot's status. In menu mode, `menu_available` should be true and `available` should be false. The latter checks for desktop files. Only a successful start confirms that the temporary desktop works.
 
-For Codex, see [OpenAI's MCP instructions](https://developers.openai.com/codex/mcp/). If the first desktop call times out, set `tool_timeout_sec = 100` under the existing `[mcp_servers.templot]` heading in `~/.codex/config.toml`. On Windows the file is in `%USERPROFILE%\.codex\config.toml`. After moving this project to another folder, remove the old entry and repeat [the connection steps](../README.md#ask-an-ai-assistant).
+For Codex, see [OpenAI's MCP instructions](https://developers.openai.com/codex/mcp/). If the first desktop call times out, set `tool_timeout_sec = 100` under the existing `[mcp_servers.templot]` heading in `~/.codex/config.toml`. On Windows the file is in `%USERPROFILE%\.codex\config.toml`.
+
+If you move the helper, leave `.venv` behind. [Create a fresh one](../README.md#get-started) in the new folder, remove the old assistant entry and [reconnect](../README.md#ask-an-ai-assistant).
 
 ## Tested setups
 
@@ -92,24 +94,24 @@ To remove the helper, disconnect it from your assistant, stop its desktop, and r
 
 ## Checking a change
 
-Run both offline checks with Python 3.10 or later. These tests use synthetic data in temporary home folders. On Windows use `py` in place of `python3`.
+Run both offline checks in the project's `.venv`. These tests use synthetic data in temporary home folders. On Windows replace `.venv/bin/python` with `.\.venv\Scripts\python.exe`.
 
 ```sh
-python3 -IB -m unittest discover -s tests -v
-python3 -IB tests/validate_templot_mcp.py
+.venv/bin/python -IB -m unittest discover -s tests -v
+.venv/bin/python -IB tests/validate_templot_mcp.py
 ```
 
 After desktop setup, the following extra test requires the specific 5.57.a file and the first-start dialogues used by the test. It only interacts with the disposable copy. It checks the original program and settings before and after.
 
 ```sh
-python3 -IB tests/validate_templot_mcp.py --live
+.venv/bin/python -IB tests/validate_templot_mcp.py --live
 ```
 
 ## Test coverage
 
 The README badge measures the percentage of executable Python lines reached by both offline test suites on Linux. It includes `setup_templot.py` and all Python files in `tools`, including the desktop worker. It excludes C, the test files and live sessions. The percentage does not measure how many Templot features work.
 
-To reproduce the result on Linux, use a new Python 3.12 virtual environment. These commands assume the project folder is the current directory.
+To reproduce the result on Linux, open a terminal in a fresh copy of the project. Create a separate Python 3.12 environment there for coverage.
 
 ```sh
 python3.12 -m venv .venv
