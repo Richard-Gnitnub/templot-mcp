@@ -1,6 +1,6 @@
 <svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1080" height="496" viewBox="0 0 1080 496" role="img" aria-labelledby="title desc">
-  <title id="title">An EM gauge crossover on 50 mm track centres</title>
-  <desc id="desc">The assistant starts with a right-hand EM gauge REA B-8 turnout with a straight main road. Templot makes the second turnout with the crossover command. The two track centre lines are 50 mm apart. This diagram is illustrative.</desc>
+  <title id="title">An EM gauge crossover on 44.67 mm track centres</title>
+  <desc id="desc">The assistant starts with a right-hand EM gauge REA B-8 turnout with a straight main road. Templot makes the second turnout with the crossover command. The two track centre lines are 44.67 mm apart, representing 11 ft 2 in on straight double track with a nominal six-foot way. This diagram is illustrative.</desc>
   <defs>
     <pattern id="paper" width="26" height="26" patternUnits="userSpaceOnUse">
       <path d="M0 26V0H26" stroke="#d8e4df" stroke-width="1.4" fill="none"/>
@@ -28,8 +28,8 @@
     <path d="M56 79H429Q446 79 446 96V197Q446 214 429 214H114L79 241V214H56Q38 214 38 197V96Q38 79 56 79Z" fill="#ffffff" stroke="#93b6ae" stroke-width="2"/>
     <g fill="#10383b" font-size="29" font-weight="bold">
       <text x="63" y="124">Can you model an</text>
-      <text x="63" y="159">EM crossover on</text>
-      <text x="63" y="194">50 mm centres?</text>
+      <text x="63" y="159">EM crossover with</text>
+      <text x="63" y="194">a six-foot way?</text>
     </g>
     <g fill="#124443" font-size="25">
       <text x="40" y="286">The assistant uses two</text>
@@ -38,26 +38,25 @@
     <text x="531" y="110" fill="white" font-size="32" font-weight="bold">An EM gauge crossover</text>
     <rect x="531" y="139" width="502" height="247" rx="15" fill="#f5f6ed"/>
     <rect x="531" y="139" width="502" height="247" rx="15" fill="url(#paper)"/>
-    <g transform="translate(553 202)">
-      <g transform="scale(.86 1)">
-        <g stroke="#547d77" fill="none" stroke-width="2" stroke-dasharray="7 5">
-          <path d="M252 -12H458M252 12H458M0 83H206M0 107H206"/>
-        </g>
-        <path d="M229 26V69" stroke="#ab825e" stroke-width="6"/>
+    <g transform="translate(551 206)">
+      <g transform="scale(.84 1)">
+        <path d="M278 -19H458M278 19H458M0 65.87H180M0 103.87H180" stroke="#547d77" fill="none" stroke-width="2" stroke-dasharray="7 5"/>
+        <path d="M229 -30V115" stroke="#ab825e" stroke-width="6"/>
         <g id="half">
-          <path d="M5 -22V22M19 -22V22M33 -22V22M47 -22V23M61 -22V24M75 -22V25M89 -22V27M103 -22V29M117 -22V32M131 -22V35M145 -22V39M159 -22V44M173 -22V49M187 -22V54M201 -22V59M215 -22V64M229 -22V22M243 -22V22" stroke="#ab825e" stroke-width="6"/>
-          <g fill="none" stroke="#173a40" stroke-width="3.5">
-            <path d="M0 -12H252M0 12H151M163 12H252"/>
-            <path d="M32 -12C97 -12 118 0 152 10.5M163 14L229 35.5M32 12C97 12 118 24 152 34.5L229 59.5"/>
-            <path d="M126 -3L132 -7H174L180 -3M123 16L128 21L172 35L178 33" stroke-width="2"/>
+          <path d="M5 -30V30M19 -30V30M33 -30V30M47 -30V31M61 -30V32M75 -30V33M89 -30V35M103 -30V38M117 -30V41M131 -30V45M145 -30V49M159 -30V53M173 -30V57M187 -30V115M201 -30V115M215 -30V115" stroke="#ab825e" stroke-width="6"/>
+          <g fill="none" stroke="#173a40" stroke-width="3.4">
+            <path d="M0 -19H278M0 19H207M219 19H278"/>
+            <path d="M30 -19C94 -19 120 -8 176 8.23L207 17.13M219 20.57L229 23.435M30 19C94 19 120 30 176 46.23L229 61.435"/>
+            <path d="M181 -9L187 -13H236L242 -9M179 38L183 42L229 55" stroke-width="2"/>
           </g>
         </g>
-        <use xlink:href="#half" transform="translate(458 95) rotate(180)"/>
+        <use xlink:href="#half" transform="translate(458 84.87) rotate(180)"/>
       </g>
-      <path d="M365 0H450M365 95H450M437 1V94M430 10L437 1L444 10M430 85L437 94L444 85" fill="none" stroke="#165d59" stroke-width="2.5"/>
-      <text x="421" y="52" text-anchor="end" fill="#113d40" font-size="23" font-weight="bold">50 mm</text>
+      <path d="M0 0H455M0 84.87H455" stroke="#1e7670" stroke-width="1.5" stroke-dasharray="7 5" fill="none"/>
+      <path d="M366 0H455M366 84.87H455M443 0V84.87M436 10L443 0L450 10M436 74.87L443 84.87L450 74.87" fill="none" stroke="#165d59" stroke-width="2.5"/>
+      <text x="428" y="46" text-anchor="end" fill="#113d40" font-size="21" font-weight="bold">44.67 mm</text>
     </g>
     <text x="782" y="358" fill="#32605d" font-size="18" text-anchor="middle">Sketch only · not to scale</text>
-    <text x="531" y="444" fill="#ffda83" font-size="25" font-weight="bold">The assistant can show each step.</text>
+    <text x="531" y="444" fill="#ffda83" font-size="28" font-weight="bold">11 ft 2 in centres at full size</text>
   </g>
 </svg>
