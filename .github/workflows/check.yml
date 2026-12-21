@@ -27,9 +27,10 @@ jobs:
       - name: Verify offline Python coverage badge
         if: runner.os == 'Linux'
         run: |
-          python -m venv "$RUNNER_TEMP/coverage"
-          "$RUNNER_TEMP/coverage/bin/python" -Im pip install coverage==7.13.4
-          "$RUNNER_TEMP/coverage/bin/python" -IB tests/coverage_badge.py --check
+          # The launcher and its child need the same coverage startup hook.
+          python -m venv .venv
+          .venv/bin/python -Im pip install coverage==7.13.4
+          .venv/bin/python -IB tests/coverage_badge.py --check
 
   container:
     name: Isolated Wine desktop
