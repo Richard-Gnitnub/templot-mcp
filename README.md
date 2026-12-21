@@ -28,9 +28,11 @@ In our test, the **B-7 fell short by 9 mm**. The **B-8 met the minimum**. These 
 
 ### 3. Model a crossover
 
-![The assistant uses two right-hand REA B-8 turnouts to model an EM crossover. The sketch marks 50 mm between the track centre lines.](docs/crossover-example.svg)
+![Two right-hand REA B-8 turnouts form an EM crossover. The track centre lines are 44.67 mm apart, representing 11 ft 2 in at full size.](docs/crossover-example.svg)
 
-> In a temporary copy of Templot, make an EM crossover on 50 mm track centres using right-hand REA B-8 turnouts with straight main roads. Show me both turnouts on the trackpad and explain each step. Then close the temporary copy.
+> In a temporary copy of Templot, make an EM crossover with a six-foot way. Use right-hand REA B-8 turnouts with straight main roads. Show me both turnouts on the trackpad and explain each step. Then close the temporary copy.
+
+The **six-foot way** is the gap between the two tracks on the real railway. For this straight double track, the centres are 11 ft 2 in apart at full size. In EM that gives [44.67 mm between track centres](https://85a.uk/templot/archive/topics/topic_2179.php).
 
 **Want to keep the crossover?** The helper discards the model when the session ends. Follow the steps in your own copy of Templot and save it there.
 
@@ -41,7 +43,7 @@ In our test, the **B-7 fell short by 9 mm**. The **B-8 met the minimum**. These 
 2. Open **template** and choose **new template (quick set)**. Select **RH right-hand** and **straight**.
 3. Choose **REA B-7** and click **preview**. Read **smallest radius now** in the information panel. Repeat with **REA B-8**.
 4. Leave **REA B-8** selected. Click **zoom to fit**, then **OK**.
-5. Click **crossover** on the toolbar. In the spacing window, click the blue **7ft**, then click the right arrow four times. Check that **TS CENTRES** shows **model 50 mm** before clicking **continue 50 mm**.
+5. Click **crossover** on the toolbar. In the spacing window, select **6ft** if needed. Check that **TS CENTRES** shows **model 44.67 mm**, then click **continue 44.67 mm**.
 6. Zoom out until both turnouts are visible.
 
 </details>
