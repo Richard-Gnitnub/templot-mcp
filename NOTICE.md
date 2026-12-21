@@ -1,0 +1,9 @@
+# Credits and licence
+
+Copyright (C) 2026 Richard-Gnitnub and TrackTemplateMacro contributors.
+
+This project is free software under the [GNU General Public License](LICENSE), version 3 or, at your option, any later version (`GPL-3.0-or-later`). It comes without warranty.
+
+The server, desktop worker, menu reader, window inspector and original validation script came from [TrackTemplateMacro's Templot tools](https://github.com/Richard-Gnitnub/tracktemplate/commit/ce03f142953ae60820d1f7ffa0da83e39e83949c). On 21 December 2026 this project adapted the Python tools and validation for standalone use, guided setup, additional Wine installations and file verification. The Windows inspection helper in `tools/templot_inspect.c` is unchanged.
+
+Thanks to Martin Wynne, Steve Cornford and the OpenTemplot contributors. This independent helper does not include Templot, Wine, Bottles, saved layouts or Templot artwork. The README diagram illustrates an example search. The licence above applies to this helper. It grants no additional rights in those other programs, layouts or images.

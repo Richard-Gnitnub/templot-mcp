@@ -1,0 +1,60 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1080" height="496" viewBox="0 0 1080 496" role="img" aria-labelledby="title desc">
+  <title id="title">Finding a Templot menu by asking a question</title>
+  <desc id="desc">You ask where to match prototype chair spacing. The assistant searches the menu labels using Templot MCP. Start at real, choose timbering, then curviform timbering, then match prototype chair spacing.</desc>
+  <defs>
+    <pattern id="paper" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M0 26V0H26" stroke="#d8e4df" stroke-width="1.4" fill="none"/>
+    </pattern>
+    <path id="line" d="M-40 431H213C380 431 427 343 547 343"/>
+    <clipPath id="frame"><rect width="1080" height="496" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)" font-family="DejaVu Sans, Arial, sans-serif">
+    <rect width="1080" height="496" fill="#f5f6ed"/>
+    <rect width="1080" height="496" fill="url(#paper)"/>
+    <g fill="none">
+      <use xlink:href="#line" stroke="#aa8260" stroke-width="83" stroke-dasharray="11 16"/>
+      <use xlink:href="#line" stroke="#213e43" stroke-width="51"/>
+      <use xlink:href="#line" stroke="#e2e6dc" stroke-width="44"/>
+      <use xlink:href="#line" stroke="#213e43" stroke-width="41"/>
+      <use xlink:href="#line" stroke="#f5f6ed" stroke-width="34"/>
+      <use xlink:href="#line" stroke="url(#paper)" stroke-width="34"/>
+      <use xlink:href="#line" stroke="#aa8260" stroke-width="34" stroke-dasharray="11 16"/>
+    </g>
+    <rect x="484" width="596" height="496" fill="#113d40"/>
+    <g font-size="19" font-weight="bold" letter-spacing="2.6">
+      <text x="40" y="55" fill="#165d59">YOU ASK</text>
+      <text x="531" y="55" fill="#a8e7cd">THE ASSISTANT REPLIES</text>
+    </g>
+    <path d="M56 79H429Q446 79 446 96V197Q446 214 429 214H114L79 241V214H56Q38 214 38 197V96Q38 79 56 79Z" fill="#ffffff" stroke="#93b6ae" stroke-width="2"/>
+    <g fill="#10383b" font-size="29" font-weight="bold">
+      <text x="63" y="124">Where do I match</text>
+      <text x="63" y="159">prototype chair</text>
+      <text x="63" y="194">spacing?</text>
+    </g>
+    <g fill="#124443" font-size="25">
+      <text x="40" y="286">Templot MCP looks up</text>
+      <text x="40" y="318">the menu labels.</text>
+    </g>
+    <text x="531" y="111" fill="white" font-size="32" font-weight="bold">Follow these menus</text>
+    <path d="M562 174V396" stroke="#a8e7cd" stroke-width="6"/>
+    <g fill="#113d40" stroke="#a8e7cd" stroke-width="4">
+      <circle cx="562" cy="176" r="23"/>
+      <circle cx="562" cy="250" r="23"/>
+      <circle cx="562" cy="324" r="23"/>
+    </g>
+    <circle cx="562" cy="398" r="25" fill="#ffca58"/>
+    <g fill="white" font-size="25" font-weight="bold" text-anchor="middle">
+      <text x="562" y="185">1</text>
+      <text x="562" y="259">2</text>
+      <text x="562" y="333">3</text>
+      <text x="562" y="407" fill="#113d40">4</text>
+    </g>
+    <g fill="#ffffff" font-size="29">
+      <text x="611" y="186">real</text>
+      <text x="611" y="260">timbering</text>
+      <text x="611" y="334">curviform timbering</text>
+      <text x="611" y="403" fill="#ffda83" font-weight="bold">match prototype</text>
+      <text x="611" y="439" fill="#ffda83" font-weight="bold">chair spacing</text>
+    </g>
+  </g>
+</svg>

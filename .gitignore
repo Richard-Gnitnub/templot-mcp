@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.idea/
+.vscode/
+settings.json
+*.exe
+*.dll
+*.so
+*.box
+*.BOX
+*.zip
+*.png
