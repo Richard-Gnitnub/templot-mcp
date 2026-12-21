@@ -1,62 +1,34 @@
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1080" height="496" viewBox="0 0 1080 496" role="img" aria-labelledby="title desc">
-  <title id="title">An EM gauge crossover on 44.67 mm track centres</title>
-  <desc id="desc">The assistant starts with a right-hand EM gauge REA B-8 turnout with a straight main road. Templot makes the second turnout with the crossover command. The two track centre lines are 44.67 mm apart, representing 11 ft 2 in on straight double track with a nominal six-foot way. This diagram is illustrative.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="600" viewBox="0 0 1280 600" role="img" aria-labelledby="title desc">
+  <title id="title">An EM crossover on the Templot 5.57.a trackpad</title>
+  <desc id="desc">A screenshot shows two right-hand REA B-8 turnouts forming a crossover with a six-foot way. The track centres are 44.67 mm apart in EM, representing 11 ft 2 in at full size.</desc>
+  <!-- Render from the repository root with rsvg-convert docs/crossover-example.svg -o docs/crossover-example.png -->
   <defs>
+    <clipPath id="frame"><rect width="1280" height="600" rx="24"/></clipPath>
+    <clipPath id="trackpad"><rect x="48" y="244" width="1184" height="242" rx="14"/></clipPath>
     <pattern id="paper" width="26" height="26" patternUnits="userSpaceOnUse">
       <path d="M0 26V0H26" stroke="#d8e4df" stroke-width="1.4" fill="none"/>
     </pattern>
-    <path id="line" d="M-40 431H213C380 431 427 343 547 343"/>
-    <clipPath id="frame"><rect width="1080" height="496" rx="24"/></clipPath>
   </defs>
   <g clip-path="url(#frame)" font-family="DejaVu Sans, Arial, sans-serif">
-    <rect width="1080" height="496" fill="#f5f6ed"/>
-    <rect width="1080" height="496" fill="url(#paper)"/>
-    <g fill="none">
-      <use xlink:href="#line" stroke="#aa8260" stroke-width="83" stroke-dasharray="11 16"/>
-      <use xlink:href="#line" stroke="#213e43" stroke-width="51"/>
-      <use xlink:href="#line" stroke="#e2e6dc" stroke-width="44"/>
-      <use xlink:href="#line" stroke="#213e43" stroke-width="41"/>
-      <use xlink:href="#line" stroke="#f5f6ed" stroke-width="34"/>
-      <use xlink:href="#line" stroke="url(#paper)" stroke-width="34"/>
-      <use xlink:href="#line" stroke="#aa8260" stroke-width="34" stroke-dasharray="11 16"/>
+    <rect width="1280" height="600" fill="#113d40"/>
+    <rect width="628" height="219" fill="#f5f6ed"/>
+    <rect width="628" height="219" fill="url(#paper)"/>
+    <g font-size="20" font-weight="bold" letter-spacing="2.6">
+      <text x="48" y="48" fill="#165d59">YOU ASK</text>
+      <text x="678" y="48" fill="#a8e7cd">THE ASSISTANT SHOWS</text>
     </g>
-    <rect x="484" width="596" height="496" fill="#113d40"/>
-    <g font-size="19" font-weight="bold" letter-spacing="2.6">
-      <text x="40" y="55" fill="#165d59">YOU ASK</text>
-      <text x="531" y="55" fill="#a8e7cd">THE ASSISTANT SHOWS</text>
+    <path d="M65 68H563Q580 68 580 85V154Q580 171 563 171H125L89 198V171H65Q48 171 48 154V85Q48 68 65 68Z" stroke="#93b6ae" stroke-width="2" fill="#fff"/>
+    <g font-size="27" font-weight="bold" fill="#10383b">
+      <text x="72" y="111">Can you model an EM</text>
+      <text x="72" y="149">crossover with a six-foot way?</text>
     </g>
-    <path d="M56 79H429Q446 79 446 96V197Q446 214 429 214H114L79 241V214H56Q38 214 38 197V96Q38 79 56 79Z" fill="#ffffff" stroke="#93b6ae" stroke-width="2"/>
-    <g fill="#10383b" font-size="29" font-weight="bold">
-      <text x="63" y="124">Can you model an</text>
-      <text x="63" y="159">EM crossover with</text>
-      <text x="63" y="194">a six-foot way?</text>
-    </g>
-    <g fill="#124443" font-size="25">
-      <text x="40" y="286">The assistant uses two</text>
-      <text x="40" y="318">right-hand B-8 turnouts.</text>
-    </g>
-    <text x="531" y="110" fill="white" font-size="32" font-weight="bold">An EM gauge crossover</text>
-    <rect x="531" y="139" width="502" height="247" rx="15" fill="#f5f6ed"/>
-    <rect x="531" y="139" width="502" height="247" rx="15" fill="url(#paper)"/>
-    <g transform="translate(551 206)">
-      <g transform="scale(.84 1)">
-        <path d="M278 -19H458M278 19H458M0 65.87H180M0 103.87H180" stroke="#547d77" fill="none" stroke-width="2" stroke-dasharray="7 5"/>
-        <path d="M229 -30V115" stroke="#ab825e" stroke-width="6"/>
-        <g id="half">
-          <path d="M5 -30V30M19 -30V30M33 -30V30M47 -30V31M61 -30V32M75 -30V33M89 -30V35M103 -30V38M117 -30V41M131 -30V45M145 -30V49M159 -30V53M173 -30V57M187 -30V115M201 -30V115M215 -30V115" stroke="#ab825e" stroke-width="6"/>
-          <g fill="none" stroke="#173a40" stroke-width="3.4">
-            <path d="M0 -19H278M0 19H207M219 19H278"/>
-            <path d="M30 -19C94 -19 120 -8 176 8.23L207 17.13M219 20.57L229 23.435M30 19C94 19 120 30 176 46.23L229 61.435"/>
-            <path d="M181 -9L187 -13H236L242 -9M179 38L183 42L229 55" stroke-width="2"/>
-          </g>
-        </g>
-        <use xlink:href="#half" transform="translate(458 84.87) rotate(180)"/>
-      </g>
-      <path d="M0 0H455M0 84.87H455" stroke="#1e7670" stroke-width="1.5" stroke-dasharray="7 5" fill="none"/>
-      <path d="M366 0H455M366 84.87H455M443 0V84.87M436 10L443 0L450 10M436 74.87L443 84.87L450 74.87" fill="none" stroke="#165d59" stroke-width="2.5"/>
-      <text x="428" y="46" text-anchor="end" fill="#113d40" font-size="21" font-weight="bold">44.67 mm</text>
-    </g>
-    <text x="782" y="358" fill="#32605d" font-size="18" text-anchor="middle">Sketch only · not to scale</text>
-    <text x="531" y="444" fill="#ffda83" font-size="28" font-weight="bold">11 ft 2 in centres at full size</text>
+    <text x="678" y="113" font-size="34" font-weight="bold" fill="#fff">An EM gauge crossover</text>
+    <text x="678" y="162" font-size="28" fill="#fff">Two right-hand REA B-8 turnouts</text>
+    <!-- Original 1280 × 900 capture. Show the trackpad at native resolution. -->
+    <image x="0" y="-95" width="1280" height="900" xlink:href="em-trackpad.png" clip-path="url(#trackpad)"/>
+    <text x="48" y="554" font-size="29" font-weight="bold" fill="#ffda83">44.67 mm track centres</text>
+    <circle cx="462" cy="544" r="3.5" fill="#a8e7cd"/>
+    <text x="487" y="554" font-size="26" fill="#fff">11 ft 2 in at full size</text>
+    <text x="1232" y="554" font-size="22" font-weight="bold" text-anchor="end" fill="#a8e7cd">Templot 5.57.a</text>
   </g>
 </svg>
