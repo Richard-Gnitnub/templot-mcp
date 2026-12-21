@@ -5,17 +5,21 @@ import base64
 import hashlib
 import itertools
 import json
-import select
 import struct
 import subprocess
 import sys
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as ReadTimeout
 from contextlib import contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tests"))
+
+from test_setup import SETUP, example_file, offline_environment
 
 from tools import templot_menus
 
@@ -39,21 +43,30 @@ TOOLS = {
 @contextmanager
 def _session(home, command=None):
     """Drive one stdio server. Offline tests never inherit the user home."""
-    env = None if home is None else {"HOME": home, "PATH": home}
-    with subprocess.Popen(
-        command or [sys.executable, "-I", "-B", SERVER],
-        cwd=ROOT / "tests" if command else ROOT,
-        env=env,
-        stdin=subprocess.PIPE,
-        stdout=subprocess.PIPE,
-    ) as process:
+    env = None if home is None else offline_environment(home)
+    # Windows select() cannot wait on a pipe. Bound the whole line read,
+    # including partial replies. Stop the child before joining the reader.
+    with (
+        ThreadPoolExecutor(max_workers=1) as reader,
+        subprocess.Popen(
+            command or [sys.executable, "-I", "-B", SERVER],
+            cwd=ROOT / "tests" if command else ROOT,
+            env=env,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+        ) as process,
+    ):
         ids = itertools.count()
 
         def receive(number):
             timeout = 100 if home is None else 5
-            if not select.select([process.stdout], [], [], timeout)[0]:
-                raise TimeoutError(f"No MCP reply for request {number}")
-            reply = json.loads(process.stdout.readline())
+            try:
+                line = reader.submit(process.stdout.readline).result(timeout=timeout)
+            except ReadTimeout as error:
+                raise TimeoutError(f"No MCP reply for request {number}") from error
+            if not line:
+                raise EOFError(f"MCP server closed before reply {number}")
+            reply = json.loads(line.decode("utf-8"))
             assert reply["jsonrpc"] == "2.0" and reply["id"] == number
             return reply
 
@@ -148,7 +161,8 @@ def _offline(home):
                     "runner": "menu",
                     "sha256": EXPECTED_SHA256,
                 }
-            )
+            ),
+            encoding="utf-8",
         )
         if case == "directory":
             path.mkdir(parents=True)
@@ -189,6 +203,44 @@ def _offline(home):
             assert call("stop")["running"] is False
 
 
+def _menu_only(home):
+    """Set up a synthetic executable, then change it during one MCP session."""
+    path = home / EXE
+    path.parent.mkdir(parents=True)
+    data = example_file().replace(b"\x07Zoom in", b"\x05Caf\xc3\xa9")
+    path.write_bytes(data)
+    subprocess.run(
+        [sys.executable, "-IB", SETUP],
+        cwd=home,
+        env=offline_environment(home),
+        input=f"{path}\ntrust\n1\n",
+        stdout=subprocess.PIPE,
+        encoding="utf-8",
+        timeout=10,
+        check=True,
+    )
+    with _session(home) as call:
+        status = call("status")
+        assert status["configured"] and status["menu_available"], status
+        assert status["sha256"] == hashlib.sha256(data).hexdigest()
+        assert status["runner"] == "menu" and not status["tested_build"]
+        assert not status["available"] and not status["running"]
+        assert call("start", reject=True) == status["reason"]
+        result = call("menu", query="CAFÉ")
+        assert result["total"] == 1 and result["next_offset"] is None
+        assert result["matches"][0]["path"] == ["View", "Café"]
+
+        # Keep the PE header and menu intact so only the fingerprint differs.
+        path.write_bytes(data.replace(b"Zoom out", b"Zoom off"))
+        changed = call("status")
+        assert not changed["configured"] and not changed["menu_available"]
+        assert not changed["available"] and not changed["running"]
+        assert changed["reason"] and changed["reason"] != status["reason"]
+        assert call("menu", query="zoom", reject=True) == changed["reason"]
+        assert call("start", reject=True) == changed["reason"]
+        assert call("stop")["running"] is False
+
+
 def _wait_window(call, *labels):
     deadline = time.monotonic() + 30
     while time.monotonic() < deadline:
@@ -224,7 +276,7 @@ def _press(call, window, caption):
 def _original_files():
     """Check the selected program, settings and any bottle metadata."""
     settings = Path.home() / SETTINGS
-    exe = Path(json.loads(settings.read_text())["exe"])
+    exe = Path(json.loads(settings.read_text(encoding="utf-8"))["exe"])
     for path in (settings, exe):
         yield path.name, hashlib.sha256(path.read_bytes()).digest()
     if exe.parent.parent.name != "drive_c":
@@ -285,7 +337,7 @@ def _live(command):
 
 
 def validate():
-    """Check offline failures, then optional live use with the tested version."""
+    """Check offline success and failure, then optional live use."""
     if not __debug__:
         raise RuntimeError("Run validation with Python assertions enabled.")
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
@@ -293,7 +345,9 @@ def validate():
     args = parser.parse_args()
     _menu_resources()
     with tempfile.TemporaryDirectory() as directory:
-        _offline(Path(directory))
+        home = Path(directory).resolve()
+        _offline(home)
+        _menu_only(home / "Test home")
     print("Templot MCP offline validation passed")
     if args.live:
         _live([sys.executable, "-IB", str(ROOT / SERVER)])

@@ -25,7 +25,11 @@ def choose_executable():
         entry = input(
             "Drag templot_5.exe here or paste its full path, then press Enter: "
         ).strip()
-    if not Path(entry).is_file():
+    if sys.platform == "win32":
+        # File Explorer's Copy as path adds quotes. Backslashes are literal.
+        if len(entry) >= 2 and entry[0] == entry[-1] and entry[0] in ("'", '"'):
+            entry = entry[1:-1]
+    elif not Path(entry).is_file():
         parts = shlex.split(entry)
         if len(parts) == 1:
             entry = parts[0]
@@ -47,16 +51,28 @@ def setup():
         ):
             raise ValueError("Cancelled. Settings unchanged.")
 
-    choices = ["menu", "system", *dict(config.runners())]
+    choices = ["menu"]
     print("\nHow do you want to use Templot?")
     print("  1. Search menus only (easiest, no desktop needed)")
-    print("  2. Open a temporary desktop with system Wine")
-    for index, name in enumerate(choices[2:], 3):
-        print(f"  {index}. Open a temporary desktop with Bottles ({name})")
+    if sys.platform == "linux":
+        choices.extend(["system", *dict(config.runners())])
+        print("  2. Open a temporary desktop with system Wine")
+        for index, name in enumerate(choices[2:], 3):
+            print(f"  {index}. Open a temporary desktop with Bottles ({name})")
+    choices.append("docker")
+    print(f"  {len(choices)}. Temporary desktop with Docker (one-time download)")
     entry = input("Enter a number [1]: ").strip() or "1"
     if not entry.isdecimal() or not 1 <= int(entry) <= len(choices):
         raise ValueError("Invalid number. Settings unchanged.")
     runner = choices[int(entry) - 1]
+    if runner == "docker":
+        import templot_docker
+
+        print(
+            "Preparing the desktop. The first download can take several minutes.",
+            flush=True,
+        )
+        runner = templot_docker.build()
     config.save(path, digest, runner)
     print(f"Saved settings in {config.SETTINGS}")
 
@@ -77,10 +93,17 @@ def check():
             f"Desktop files found ({status['runner']}). Use --test to try opening it."
         )
     else:
-        print("Desktop off. Run setup again to choose Bottles or Wine.")
+        print("Desktop off. Run setup again to enable a temporary desktop.")
         if not status["menu_available"]:
             raise ValueError("This version's menus could not be read.")
-    command = shlex.join(["/usr/bin/python3", "-IB", str(TOOLS / "templot_mcp.py")])
+    server = str(TOOLS / "templot_mcp.py")
+    if sys.platform == "win32":
+        # PowerShell single-quoted arguments do not expand variables.
+        python = sys.executable.replace("'", "''")
+        script = server.replace("'", "''")
+        command = f"'{python}' -IB '{script}'"
+    else:
+        command = shlex.join([sys.executable, "-IB", server])
     print("\nIf you use Codex, copy the following line into a terminal once.")
     print("codex mcp add templot -- " + command)
 
@@ -116,6 +139,9 @@ def test():
 
 
 def main():
+    if sys.platform == "win32":
+        for stream in (sys.stdin, sys.stdout, sys.stderr):
+            stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument(

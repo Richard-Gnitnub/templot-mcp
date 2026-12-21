@@ -5,15 +5,56 @@ permissions:
   contents: read
 
 jobs:
-  test:
-    name: Bridge checks
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
+  platform:
+    name: Setup and MCP on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, macos-26, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
       - name: Test guided setup and desktop isolation
-        run: python3 -IB -m unittest discover -s tests -v
+        run: python -IB -m unittest discover -s tests -v
       - name: Check MCP conversations and menu parsing
-        run: python3 -IB tests/validate_templot_mcp.py
+        run: python -IB tests/validate_templot_mcp.py
+      - name: Verify offline Python coverage badge
+        if: runner.os == 'Linux'
+        run: |
+          python -m venv "$RUNNER_TEMP/coverage"
+          "$RUNNER_TEMP/coverage/bin/python" -Im pip install coverage==7.13.4
+          "$RUNNER_TEMP/coverage/bin/python" -IB tests/coverage_badge.py --check
+
+  container:
+    name: Isolated Wine desktop
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Compile a synthetic test window
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64-posix
+          x86_64-w64-mingw32-gcc -std=c11 -Wall -Wextra -Werror -mwindows tests/window_fixture.c -o "$RUNNER_TEMP/templot_5.exe" -luser32
+      - name: Test controls, screenshot, key and shutdown
+        run: python3 -IB tests/validate_container.py "$RUNNER_TEMP/templot_5.exe"
+
+  test:
+    name: Bridge checks
+    needs: [platform, container]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require all platforms and the desktop test
+        run: |
+          test "${{ needs.platform.result }}" = success
+          test "${{ needs.container.result }}" = success
