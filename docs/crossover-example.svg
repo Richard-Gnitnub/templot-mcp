@@ -1,0 +1,63 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1080" height="496" viewBox="0 0 1080 496" role="img" aria-labelledby="title desc">
+  <title id="title">An EM gauge crossover on 50 mm track centres</title>
+  <desc id="desc">The assistant starts with a right-hand EM gauge REA B-8 turnout with a straight main road. Templot makes the second turnout with the crossover command. The two track centre lines are 50 mm apart. This diagram is illustrative.</desc>
+  <defs>
+    <pattern id="paper" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M0 26V0H26" stroke="#d8e4df" stroke-width="1.4" fill="none"/>
+    </pattern>
+    <path id="line" d="M-40 431H213C380 431 427 343 547 343"/>
+    <clipPath id="frame"><rect width="1080" height="496" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)" font-family="DejaVu Sans, Arial, sans-serif">
+    <rect width="1080" height="496" fill="#f5f6ed"/>
+    <rect width="1080" height="496" fill="url(#paper)"/>
+    <g fill="none">
+      <use xlink:href="#line" stroke="#aa8260" stroke-width="83" stroke-dasharray="11 16"/>
+      <use xlink:href="#line" stroke="#213e43" stroke-width="51"/>
+      <use xlink:href="#line" stroke="#e2e6dc" stroke-width="44"/>
+      <use xlink:href="#line" stroke="#213e43" stroke-width="41"/>
+      <use xlink:href="#line" stroke="#f5f6ed" stroke-width="34"/>
+      <use xlink:href="#line" stroke="url(#paper)" stroke-width="34"/>
+      <use xlink:href="#line" stroke="#aa8260" stroke-width="34" stroke-dasharray="11 16"/>
+    </g>
+    <rect x="484" width="596" height="496" fill="#113d40"/>
+    <g font-size="19" font-weight="bold" letter-spacing="2.6">
+      <text x="40" y="55" fill="#165d59">YOU ASK</text>
+      <text x="531" y="55" fill="#a8e7cd">THE ASSISTANT SHOWS</text>
+    </g>
+    <path d="M56 79H429Q446 79 446 96V197Q446 214 429 214H114L79 241V214H56Q38 214 38 197V96Q38 79 56 79Z" fill="#ffffff" stroke="#93b6ae" stroke-width="2"/>
+    <g fill="#10383b" font-size="29" font-weight="bold">
+      <text x="63" y="124">Can you model an</text>
+      <text x="63" y="159">EM crossover on</text>
+      <text x="63" y="194">50 mm centres?</text>
+    </g>
+    <g fill="#124443" font-size="25">
+      <text x="40" y="286">The assistant uses two</text>
+      <text x="40" y="318">right-hand B-8 turnouts.</text>
+    </g>
+    <text x="531" y="110" fill="white" font-size="32" font-weight="bold">An EM gauge crossover</text>
+    <rect x="531" y="139" width="502" height="247" rx="15" fill="#f5f6ed"/>
+    <rect x="531" y="139" width="502" height="247" rx="15" fill="url(#paper)"/>
+    <g transform="translate(553 202)">
+      <g transform="scale(.86 1)">
+        <g stroke="#547d77" fill="none" stroke-width="2" stroke-dasharray="7 5">
+          <path d="M252 -12H458M252 12H458M0 83H206M0 107H206"/>
+        </g>
+        <path d="M229 26V69" stroke="#ab825e" stroke-width="6"/>
+        <g id="half">
+          <path d="M5 -22V22M19 -22V22M33 -22V22M47 -22V23M61 -22V24M75 -22V25M89 -22V27M103 -22V29M117 -22V32M131 -22V35M145 -22V39M159 -22V44M173 -22V49M187 -22V54M201 -22V59M215 -22V64M229 -22V22M243 -22V22" stroke="#ab825e" stroke-width="6"/>
+          <g fill="none" stroke="#173a40" stroke-width="3.5">
+            <path d="M0 -12H252M0 12H151M163 12H252"/>
+            <path d="M32 -12C97 -12 118 0 152 10.5M163 14L229 35.5M32 12C97 12 118 24 152 34.5L229 59.5"/>
+            <path d="M126 -3L132 -7H174L180 -3M123 16L128 21L172 35L178 33" stroke-width="2"/>
+          </g>
+        </g>
+        <use xlink:href="#half" transform="translate(458 95) rotate(180)"/>
+      </g>
+      <path d="M365 0H450M365 95H450M437 1V94M430 10L437 1L444 10M430 85L437 94L444 85" fill="none" stroke="#165d59" stroke-width="2.5"/>
+      <text x="421" y="52" text-anchor="end" fill="#113d40" font-size="23" font-weight="bold">50 mm</text>
+    </g>
+    <text x="782" y="358" fill="#32605d" font-size="18" text-anchor="middle">Sketch only · not to scale</text>
+    <text x="531" y="444" fill="#ffda83" font-size="25" font-weight="bold">The assistant can show each step.</text>
+  </g>
+</svg>

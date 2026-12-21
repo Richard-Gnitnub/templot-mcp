@@ -1,16 +1,52 @@
-# Find a Templot 5 menu
+# Explore Templot 5 with an AI assistant
 
 [![Python line coverage for the Linux offline tests](docs/coverage.svg)](docs/connection.md#test-coverage)
 
-Ever remembered what you wanted to do in Templot but forgotten which menu it was in? **Templot MCP** lets you ask in plain English.
+Ask in plain English and an assistant can find a menu, compare turnout sizes or [model a crossover](#3-model-a-crossover). You can also **search menus without AI** on Windows, Mac and Linux.
 
-![You ask where to match prototype chair spacing. The assistant searches Templot and replies with four steps. Open real, timbering, curviform timbering, then match prototype chair spacing.](docs/menu-example.svg)
+**MCP** stands for Model Context Protocol. It's the connection that lets an assistant use this helper. For the last two examples, the assistant opens a temporary copy of Templot on a separate desktop. **Your saved layouts stay separate.**
 
-You can **search menus without AI** on Windows, Mac and Linux. The helper reads the menu labels in your copy of Templot 5. Templot can stay closed.
+[Get started](#get-started) · [Windows](#windows) · [Mac](#mac) · [Linux](#linux) · [Suggest a feature](https://github.com/Richard-Gnitnub/templot-mcp/issues/1)
 
-If you use an AI assistant, **MCP** is the connection that lets it use the same search. It stands for Model Context Protocol. You can also let the assistant explore a temporary copy of Templot and show you a picture of the screen.
+## Three things to try
 
-**Your saved layouts stay separate.** The helper cannot edit your open plan. An online assistant may send your questions, menu text and requested screenshots to its provider.
+### 1. Find a menu
+
+![Ask where to match prototype chair spacing. Follow real, timbering, curviform timbering, then match prototype chair spacing.](docs/menu-example.svg)
+
+Templot can stay closed. The helper looks up the menu names in your copy of Templot 5. For the same answer without an assistant, search for `prototype chair spacing`.
+
+### 2. Compare two turnout sizes
+
+![In EM gauge with a straight main road, Templot showed a smallest radius of 1,491 mm for a right-hand REA B-7 and 2,050 mm for a right-hand REA B-8. Only the B-8 met the 1,500 mm minimum.](docs/radius-example.svg)
+
+With the [optional desktop](#optional-desktop-for-screenshots-and-clicks), you can ask the assistant to try both sizes and read the figures from Templot.
+
+> I model in EM. Compare right-hand REA B-7 and B-8 turnouts with straight main roads. Which meets my minimum radius of 1,500 mm? Show me where you found the figures.
+
+In our test, the **B-7 fell short by 9 mm**. The **B-8 met the minimum**. These readings apply to the settings above. Ask for a fresh comparison if you change the gauge or curve the main road.
+
+### 3. Model a crossover
+
+![The assistant uses two right-hand REA B-8 turnouts to model an EM crossover. The sketch marks 50 mm between the track centre lines.](docs/crossover-example.svg)
+
+> In a temporary copy of Templot, make an EM crossover on 50 mm track centres using right-hand REA B-8 turnouts with straight main roads. Show me both turnouts on the trackpad and explain each step. Then close the temporary copy.
+
+**Want to keep the crossover?** The helper discards the model when the session ends. Follow the steps in your own copy of Templot and save it there.
+
+<details>
+<summary>See the steps we tried in Templot 5.57.a on Linux with Bottles</summary>
+
+1. On the trackpad, open **gauge** and choose **EM**.
+2. Open **template** and choose **new template (quick set)**. Select **RH right-hand** and **straight**.
+3. Choose **REA B-7** and click **preview**. Read **smallest radius now** in the information panel. Repeat with **REA B-8**.
+4. Leave **REA B-8** selected. Click **zoom to fit**, then **OK**.
+5. Click **crossover** on the toolbar. In the spacing window, click the blue **7ft**, then click the right arrow four times. Check that **TS CENTRES** shows **model 50 mm** before clicking **continue 50 mm**.
+6. Zoom out until both turnouts are visible.
+
+</details>
+
+The assistant can read dialogue boxes, click buttons, use navigation keys and take screenshots. The helper cannot drag track, type in measurements or open your saved plans. An online assistant may send your questions, menu text and screenshots to its provider.
 
 ## Get started
 
@@ -101,7 +137,7 @@ You need an assistant that can start a program on your computer. A chat website 
 
 ## Optional desktop for screenshots and clicks
 
-The assistant can open a temporary copy of Templot on a hidden desktop. It can read a dialogue box, click a button or show you a screenshot. Changes disappear when the session ends.
+The assistant can open a temporary copy of Templot on a hidden desktop. Use this option to [compare turnout sizes](#2-compare-two-turnout-sizes) or [model a crossover](#3-model-a-crossover). Changes disappear when the session ends.
 
 ### Windows and Mac
 
